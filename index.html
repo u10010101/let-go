@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="theme-color" content="#07090d" />
+  <title>放手 · V1.9.1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <canvas id="world" aria-label="放手游戏画面"></canvas>
+    <button id="soundBtn" class="soundButton" type="button" aria-label="切换声音"></button>
+
+    <section id="startScreen" class="screen visible">
+      <button id="autoBtn" class="autoButton" type="button" aria-label="自动最优演示">✦</button>
+      <h1>放手</h1>
+      <div class="startStats">
+        <div id="startBest" class="startStat">最高 0</div>
+        <button id="dailyBtn" class="ghostButton startGhost" type="button">今日挑战</button>
+      </div>
+      <button id="startBtn" class="mainButton">开始</button>
+      <div class="seedEntry">
+        <button id="seedToggle" class="seedToggle" type="button"></button>
+        <form id="seedForm" class="seedForm hidden" autocomplete="off">
+          <input id="seedInput" inputmode="numeric" pattern="[0-9]*" maxlength="10" aria-label="输入 seed" />
+        </form>
+      </div>
+    </section>
+
+    <div id="hud" class="hud hidden" aria-hidden="true">
+      <button id="exitAutoBtn" class="exitAutoBtn hidden" type="button">接管</button>
+      <div id="phaseLabel" class="phaseLabel"></div>
+      <span id="score">0</span>
+      <div id="goalHint" class="goalHint"></div>
+      <div id="lives" class="lives" aria-label="剩余生命">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div id="tapHint" class="tapHint hidden">点一下</div>
+    <div id="perfect" class="perfect"></div>
+
+    <section id="gameOver" class="screen gameOver">
+      <div id="finalScore" class="finalScore">0</div>
+      <div id="resultTitle" class="resultTitle"></div>
+      <div id="resultPhase" class="resultPhase"></div>
+      <div id="recordSummary" class="recordSummary"></div>
+      <div class="resultActions">
+        <button id="againBtn" class="mainButton small">再来一次</button>
+      </div>
+      <div class="resultActions secondary">
+        <button id="newSeedBtn" class="ghostButton">换一个</button>
+        <button id="dailyBtnEnd" class="ghostButton">今日挑战</button>
+      </div>
+      <div id="shareHint" class="shareHint"></div>
+      <div id="seedLabel" class="seedLabel"></div>
+    </section>
+  </main>
+
+  <script src="physics.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
